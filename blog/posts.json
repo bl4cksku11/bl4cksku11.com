@@ -15,6 +15,7 @@
       "date": "2026-12-13",
       "languages": ["es", "en"],
       "tags": ["vuln-research", "cve", "variant-hunting", "code-review", "windows", "azure", "rce"],
+      "cover": "img/azure-cli-aosm-helm-hijack.png",
       "title": {
         "es": "CVE-2026-125590: La extensión aosm del Azure CLI lanza helm por nombre pelado, y en Windows el directorio del paquete gana",
         "en": "CVE-2026-125590: The Azure CLI aosm extension launches helm by bare name, and on Windows the package directory wins"

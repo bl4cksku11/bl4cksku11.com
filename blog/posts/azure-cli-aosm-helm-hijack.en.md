@@ -85,6 +85,8 @@ C:\Users\user> cd C:\Users\user\aosm_poc
 C:\Users\user\aosm_poc> az aosm nfd build --definition-type cnf --config-file input.jsonc
 ```
 
+![PowerShell in C:\Users\josem\aosm_poc: ls shows the chart, a 49152-byte helm.exe and input.jsonc; az aosm nfd build starts and the Windows Calculator opens, the planted helm.exe running as the CLI user](img/azure-cli-aosm-helm-hijack.png "az aosm nfd build --definition-type cnf runs the helm.exe planted in the package directory: the Calculator opens as the CLI user, offline and with no Azure sign-in")
+
 Observed: the Calculator opens during the build. The extension's Helm-template validation (`pre_validate_build` -> `validate_template`) runs the planted `helm.exe` from the current directory, demonstrating arbitrary code execution as the CLI user. Because the planted binary exits 0, the validation receives empty output and the build proceeds, after the attacker's code has already run; the command completes with no visible error. No real Azure resources, registry, or sign-in were involved.
 
 The launch primitive, in isolation (no Azure or extension), is trivial to reproduce with Windows Python: plant `helm.exe` (Calculator) in a package directory, put a different legitimate `helm.exe` on `PATH`, change into the package directory, and run the exact `validate_template` launch:

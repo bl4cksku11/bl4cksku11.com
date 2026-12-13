@@ -85,6 +85,8 @@ C:\Users\user> cd C:\Users\user\aosm_poc
 C:\Users\user\aosm_poc> az aosm nfd build --definition-type cnf --config-file input.jsonc
 ```
 
+![PowerShell en C:\Users\josem\aosm_poc: el ls muestra el chart, un helm.exe de 49152 bytes y input.jsonc; az aosm nfd build arranca y la Calculadora de Windows se abre, el helm.exe plantado corriendo como el usuario del CLI](img/azure-cli-aosm-helm-hijack.png "az aosm nfd build --definition-type cnf corre el helm.exe plantado en el directorio del paquete: la Calculadora se abre como el usuario del CLI, offline y sin login de Azure")
+
 Observado: la Calculadora se abre durante el build. La validación del template de Helm de la extensión (`pre_validate_build` -> `validate_template`) corre el `helm.exe` plantado desde el directorio actual, demostrando ejecución de código arbitrario como el usuario del CLI. Como el binario plantado sale con 0, la validación recibe output vacío y el build sigue, después de que el código del atacante ya corrió; el comando termina sin error visible. Ningún recurso real de Azure, registry, ni login estuvo involucrado.
 
 La primitiva del launch, aislada (sin Azure ni extensión), es trivial de reproducir con Python de Windows: plantás `helm.exe` (Calculadora) en un directorio de paquete, ponés un `helm.exe` legítimo distinto en el `PATH`, te metés en el directorio del paquete, y corrés el launch exacto de `validate_template`:
