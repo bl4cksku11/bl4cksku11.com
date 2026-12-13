@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://bl4cksku11.com/blog/p/azure-cli-aosm-helm-hijack/">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="es_ES">
-  <meta property="og:image" content="https://bl4cksku11.com/blog/posts/img/azure-cli-aosm-helm-hijack.png">
+  <meta property="og:image" content="https://bl4cksku11.com/blog/posts/img/azure-cli-aosm-helm-hijack-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="CVE-2026-125590: The Azure CLI aosm extension launches helm by bare name, and on Windows the package directory wins">
@@ -32,7 +32,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="CVE-2026-125590: The Azure CLI aosm extension launches helm by bare name, and on Windows the package directory wins">
   <meta name="twitter:description" content="CVE-2026-125590. On Windows, the Azure CLI aosm extension validates a CNF&#39;s Helm charts during az aosm nfd build by launching helm by bare name through subprocess. Windows resolves a bare name by searching the current directory first, so a helm.exe planted in the CNF package directory runs instead of the installed helm, with the CLI user&#39;s privileges. It is the same class as case MSRC 143779 (the mysql flexible-server deploy git/gh hijack), whose fix only touched the mysql module of core and left the aosm extension out. RCE, 7.8 High, offline, no sign-in.">
-  <meta name="twitter:image" content="https://bl4cksku11.com/blog/posts/img/azure-cli-aosm-helm-hijack.png">
+  <meta name="twitter:image" content="https://bl4cksku11.com/blog/posts/img/azure-cli-aosm-helm-hijack-cover.jpg">
   
   <link rel="canonical" href="https://bl4cksku11.com/blog/p/azure-cli-aosm-helm-hijack/">
 
