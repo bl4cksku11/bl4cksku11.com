@@ -11,6 +11,20 @@
   },
   "posts": [
     {
+      "slug": "azure-cli-aosm-helm-hijack",
+      "date": "2026-12-13",
+      "languages": ["es", "en"],
+      "tags": ["vuln-research", "cve", "variant-hunting", "code-review", "windows", "azure", "rce"],
+      "title": {
+        "es": "CVE-2026-125590: La extensión aosm del Azure CLI lanza helm por nombre pelado, y en Windows el directorio del paquete gana",
+        "en": "CVE-2026-125590: The Azure CLI aosm extension launches helm by bare name, and on Windows the package directory wins"
+      },
+      "excerpt": {
+        "es": "CVE-2026-125590. En Windows, la extensión aosm del Azure CLI valida los charts de Helm de un CNF durante az aosm nfd build lanzando helm por nombre pelado vía subprocess. Windows resuelve un nombre pelado buscando primero el directorio actual, así que un helm.exe plantado en el directorio del paquete CNF corre en lugar del helm instalado, con los privilegios del usuario del CLI. Es la misma clase que el caso MSRC 143779 (el hijack de git/gh en mysql flexible-server deploy), cuyo fix solo tocó el módulo mysql del core y dejó la extensión aosm afuera. RCE, 7.8 Alta, offline, sin login.",
+        "en": "CVE-2026-125590. On Windows, the Azure CLI aosm extension validates a CNF's Helm charts during az aosm nfd build by launching helm by bare name through subprocess. Windows resolves a bare name by searching the current directory first, so a helm.exe planted in the CNF package directory runs instead of the installed helm, with the CLI user's privileges. It is the same class as case MSRC 143779 (the mysql flexible-server deploy git/gh hijack), whose fix only touched the mysql module of core and left the aosm extension out. RCE, 7.8 High, offline, no sign-in."
+      }
+    },
+    {
       "slug": "plane-bulk-asset-cross-project-hijack",
       "date": "2026-10-05",
       "languages": ["es", "en"],

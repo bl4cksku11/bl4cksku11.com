@@ -1,6 +1,20 @@
 {
   "cves": [
     {
+      "id": "CVE-2026-125590",
+      "date": "2026-12-08",
+      "product": "Microsoft Azure CLI (aosm extension)",
+      "title": {
+        "en": "Windows executable-search-path hijacking: aosm nfd build runs attacker-planted helm.exe (RCE)",
+        "es": "Hijacking del search path de ejecutables en Windows: aosm nfd build corre un helm.exe plantado por el atacante (RCE)"
+      },
+      "severity": { "score": 7.8, "level": "High" },
+      "cwes": ["CWE-427", "CWE-426"],
+      "blog_slug": "azure-cli-aosm-helm-hijack",
+      "advisory": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125590",
+      "fixed_in": "MSRC 2026-Dec"
+    },
+    {
       "id": "CVE-2026-105637",
       "date": "2026-08-03",
       "product": "Plane",
