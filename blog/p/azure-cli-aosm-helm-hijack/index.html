@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <base href="/blog/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CVE-2026-125590: The Azure CLI aosm extension launches helm by bare name, and on Windows the package directory wins — bl4cksku11</title>
+  <title>CVE-2026-125590: the search-path hijack Microsoft fixed in mysql and left alive in the Azure CLI aosm extension — bl4cksku11</title>
   <meta name="description" content="CVE-2026-125590. On Windows, the Azure CLI aosm extension validates a CNF&#39;s Helm charts during az aosm nfd build by launching helm by bare name through subprocess. Windows resolves a bare name by searching the current directory first, so a helm.exe planted in the CNF package directory runs instead of the installed helm, with the CLI user&#39;s privileges. It is the same class as case MSRC 143779 (the mysql flexible-server deploy git/gh hijack), whose fix only touched the mysql module of core and left the aosm extension out. RCE, 7.8 High, offline, no sign-in.">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="bl4cksku11">
-  <meta property="og:title" content="CVE-2026-125590: The Azure CLI aosm extension launches helm by bare name, and on Windows the package directory wins">
+  <meta property="og:title" content="CVE-2026-125590: the search-path hijack Microsoft fixed in mysql and left alive in the Azure CLI aosm extension">
   <meta property="og:description" content="CVE-2026-125590. On Windows, the Azure CLI aosm extension validates a CNF&#39;s Helm charts during az aosm nfd build by launching helm by bare name through subprocess. Windows resolves a bare name by searching the current directory first, so a helm.exe planted in the CNF package directory runs instead of the installed helm, with the CLI user&#39;s privileges. It is the same class as case MSRC 143779 (the mysql flexible-server deploy git/gh hijack), whose fix only touched the mysql module of core and left the aosm extension out. RCE, 7.8 High, offline, no sign-in.">
   <meta property="og:url" content="https://bl4cksku11.com/blog/p/azure-cli-aosm-helm-hijack/">
   <meta property="og:locale" content="en_US">
@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://bl4cksku11.com/blog/posts/img/azure-cli-aosm-helm-hijack-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CVE-2026-125590: The Azure CLI aosm extension launches helm by bare name, and on Windows the package directory wins">
+  <meta property="og:image:alt" content="CVE-2026-125590: the search-path hijack Microsoft fixed in mysql and left alive in the Azure CLI aosm extension">
   <meta property="article:published_time" content="2026-12-13">
   <meta property="article:tag" content="vuln-research">
   <meta property="article:tag" content="cve">
@@ -30,7 +30,7 @@
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CVE-2026-125590: The Azure CLI aosm extension launches helm by bare name, and on Windows the package directory wins">
+  <meta name="twitter:title" content="CVE-2026-125590: the search-path hijack Microsoft fixed in mysql and left alive in the Azure CLI aosm extension">
   <meta name="twitter:description" content="CVE-2026-125590. On Windows, the Azure CLI aosm extension validates a CNF&#39;s Helm charts during az aosm nfd build by launching helm by bare name through subprocess. Windows resolves a bare name by searching the current directory first, so a helm.exe planted in the CNF package directory runs instead of the installed helm, with the CLI user&#39;s privileges. It is the same class as case MSRC 143779 (the mysql flexible-server deploy git/gh hijack), whose fix only touched the mysql module of core and left the aosm extension out. RCE, 7.8 High, offline, no sign-in.">
   <meta name="twitter:image" content="https://bl4cksku11.com/blog/posts/img/azure-cli-aosm-helm-hijack-cover.jpg">
   

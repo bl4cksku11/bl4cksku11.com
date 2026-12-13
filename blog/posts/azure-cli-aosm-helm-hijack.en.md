@@ -1,4 +1,4 @@
-# CVE-2026-125590: The Azure CLI aosm extension launches `helm` by bare name, and on Windows the package directory wins
+# CVE-2026-125590: the search-path hijack Microsoft fixed in mysql and left alive in the Azure CLI aosm extension
 
 **Published:** 2026-12-13 **Severity:** 7.8 High (Microsoft labels it *Important*) **Status:** Published by MSRC on 2026-12-08, CVE-2026-125590 **CWE:** CWE-427 (Uncontrolled Search Path Element) / CWE-426 (Untrusted Search Path)
 
